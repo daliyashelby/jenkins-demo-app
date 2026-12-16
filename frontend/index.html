@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Jenkins Demo</title>
+</head>
+<body>
+  <h1>My Jenkins Demo App</h1>
+  <p id="message">Loading...</p>
+
+  <script>
+    fetch('/api/hello')
+      .then(res => res.json())
+      .then(data => document.getElementById('message').textContent = data.message)
+      .catch(() => document.getElementById('message').textContent = 'Backend not reachable');
+  </script>
+</body>
+</html>
